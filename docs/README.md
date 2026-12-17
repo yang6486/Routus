@@ -17,6 +17,8 @@
 - [전체 디자인 시안](design/app-preview.html)에서 앱 화면을 한눈에 확인한다.
 - [화면별 디자인 참고 자료](design/screen-reference.html)에서 개별 화면 이미지와 UI 요소를 확인한다. 화면 동작은 [화면 동작 및 완료 기준](specs/screens.md)을 따른다.
 
+- iOS 앱은 제목, 버튼, 본문에 프리텐다드 v1.3.9를 적용합니다. 글꼴 파일과 SIL Open Font License는 [앱 글꼴 폴더](../Routus/Routus/Shared/Resources/Fonts)에 있습니다.
+
 ## 기획
 
 - [사용자 흐름](planning/user-flow.md)에서 초기 기획과 결정 배경을 확인한다.

@@ -192,7 +192,7 @@ final class UnavailableMapDisplay: MapDisplaying {
     label.numberOfLines = 0
     label.textAlignment = .center
     label.textColor = .secondaryLabel
-    label.font = .preferredFont(forTextStyle: .footnote)
+    label.font = RoutusTypography.preferred(.footnote)
     label.adjustsFontForContentSizeCategory = true
     label.isAccessibilityElement = true
     containerView.addSubview(label)

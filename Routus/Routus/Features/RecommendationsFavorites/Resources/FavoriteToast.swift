@@ -23,7 +23,7 @@ final class FavoriteToast {
     let label = UILabel()
     label.text = message
     label.textColor = .white
-    label.font = .preferredFont(forTextStyle: .subheadline)
+    label.font = RoutusTypography.preferred(.subheadline)
     label.adjustsFontForContentSizeCategory = true
     label.textAlignment = .center
     label.numberOfLines = 0

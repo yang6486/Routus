@@ -33,7 +33,7 @@
 <rect key="frame" x="0.0000" y="0.0000" width="393.0000" height="115.6667"/>
 <color key="backgroundColor" name="CardLightGreen"/>
 </view>
-<label opaque="NO" text="마이페이지" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="my-pageTitle">
+<label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" opaque="NO" text="마이페이지" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="my-pageTitle">
 <rect key="frame" x="24.0000" y="14.0000" width="345.0000" height="33.6667"/>
 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
 <fontDescription key="fontDescription" style="UICTFontTextStyleTitle1"/>
@@ -61,13 +61,13 @@
 <stackView axis="vertical" alignment="fill" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="my-profile-copy">
 <rect key="frame" x="0.0000" y="82.0000" width="337.0000" height="40.3333"/>
 <subviews>
-<label opaque="NO" text="틈새탐험가님" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="my-nickname">
+<label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" opaque="NO" text="틈새탐험가님" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="my-nickname">
 <rect key="frame" x="0.0000" y="0.0000" width="337.0000" height="20.3333"/>
 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
 <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
 <color key="textColor" systemColor="labelColor"/>
 </label>
-<label opaque="NO" text="느긋하게, 가까운 곳부터!" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="my-profileNote">
+<label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" opaque="NO" text="느긋하게, 가까운 곳부터!" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="my-profileNote">
 <rect key="frame" x="0.0000" y="22.3333" width="337.0000" height="18.0000"/>
 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
 <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
@@ -133,7 +133,7 @@
 <stackView axis="vertical" alignment="fill" spacing="1" translatesAutoresizingMaskIntoConstraints="NO" id="activity-copy">
 <rect key="frame" x="30.0000" y="9.3333" width="277.0000" height="20.3333"/>
 <subviews>
-<label opaque="NO" text="내 활동 기록" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="activity-label">
+<label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" opaque="NO" text="내 활동 기록" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="activity-label">
 <rect key="frame" x="0.0000" y="0.0000" width="277.0000" height="20.3333"/>
 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
 <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
@@ -153,7 +153,7 @@
 </imageView>
 </subviews>
 </stackView>
-<button buttonType="system" tag="0" translatesAutoresizingMaskIntoConstraints="NO" id="activity-button">
+<button customClass="RoutusButton" customModule="Routus" customModuleProvider="target" buttonType="system" tag="0" translatesAutoresizingMaskIntoConstraints="NO" id="activity-button">
 <rect key="frame" x="0.0000" y="0.0000" width="357.0000" height="51.0000"/>
 <connections><action selector="menuRowDidTap:" destination="YL0-QX-S75" eventType="touchUpInside" id="activity-action"/></connections>
 </button>
@@ -185,13 +185,13 @@
 <stackView axis="vertical" alignment="fill" spacing="1" translatesAutoresizingMaskIntoConstraints="NO" id="recommendation-copy">
 <rect key="frame" x="30.0000" y="0.0000" width="277.0000" height="39.3333"/>
 <subviews>
-<label opaque="NO" text="AI 추천 설정" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="recommendation-label">
+<label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" opaque="NO" text="AI 추천 설정" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="recommendation-label">
 <rect key="frame" x="0.0000" y="0.0000" width="277.0000" height="20.3333"/>
 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
 <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
 <color key="textColor" systemColor="labelColor"/>
 </label>
-<label opaque="NO" text="선호 활동 · 이동 동선" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="recommendation-value">
+<label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" opaque="NO" text="선호 활동 · 이동 동선" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="recommendation-value">
 <rect key="frame" x="0.0000" y="21.3333" width="277.0000" height="18.0000"/>
 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
 <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
@@ -210,7 +210,7 @@
 </imageView>
 </subviews>
 </stackView>
-<button buttonType="system" tag="1" translatesAutoresizingMaskIntoConstraints="NO" id="recommendation-button">
+<button customClass="RoutusButton" customModule="Routus" customModuleProvider="target" buttonType="system" tag="1" translatesAutoresizingMaskIntoConstraints="NO" id="recommendation-button">
 <rect key="frame" x="0.0000" y="0.0000" width="357.0000" height="51.3333"/>
 <connections><action selector="menuRowDidTap:" destination="YL0-QX-S75" eventType="touchUpInside" id="recommendation-action"/></connections>
 </button>
@@ -242,7 +242,7 @@
 <stackView axis="vertical" alignment="fill" spacing="1" translatesAutoresizingMaskIntoConstraints="NO" id="account-copy">
 <rect key="frame" x="30.0000" y="9.3333" width="277.0000" height="20.3333"/>
 <subviews>
-<label opaque="NO" text="계정 정보" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="account-label">
+<label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" opaque="NO" text="계정 정보" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="account-label">
 <rect key="frame" x="0.0000" y="0.0000" width="277.0000" height="20.3333"/>
 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
 <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
@@ -262,7 +262,7 @@
 </imageView>
 </subviews>
 </stackView>
-<button buttonType="system" tag="2" translatesAutoresizingMaskIntoConstraints="NO" id="account-button">
+<button customClass="RoutusButton" customModule="Routus" customModuleProvider="target" buttonType="system" tag="2" translatesAutoresizingMaskIntoConstraints="NO" id="account-button">
 <rect key="frame" x="0.0000" y="0.0000" width="357.0000" height="51.0000"/>
 <connections><action selector="menuRowDidTap:" destination="YL0-QX-S75" eventType="touchUpInside" id="account-action"/></connections>
 </button>
@@ -293,7 +293,7 @@
 <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius"><integer key="value" value="16"/></userDefinedRuntimeAttribute>
 </userDefinedRuntimeAttributes>
 </view>
-<label opaque="NO" text="설정" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="my-settingsHeading">
+<label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" opaque="NO" text="설정" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="my-settingsHeading">
 <rect key="frame" x="0.0000" y="165.3333" width="357.0000" height="20.3333"/>
 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
 <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
@@ -323,13 +323,13 @@
 <stackView axis="vertical" alignment="fill" spacing="1" translatesAutoresizingMaskIntoConstraints="NO" id="theme-copy">
 <rect key="frame" x="30.0000" y="0.0000" width="277.0000" height="39.3333"/>
 <subviews>
-<label opaque="NO" text="테마" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="theme-label">
+<label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" opaque="NO" text="테마" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="theme-label">
 <rect key="frame" x="0.0000" y="0.0000" width="277.0000" height="20.3333"/>
 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
 <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
 <color key="textColor" systemColor="labelColor"/>
 </label>
-<label opaque="NO" text="시스템 따르기" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="theme-value">
+<label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" opaque="NO" text="시스템 따르기" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="theme-value">
 <rect key="frame" x="0.0000" y="21.3333" width="277.0000" height="18.0000"/>
 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
 <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
@@ -348,7 +348,7 @@
 </imageView>
 </subviews>
 </stackView>
-<button buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="theme-button">
+<button customClass="RoutusButton" customModule="Routus" customModuleProvider="target" buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="theme-button">
 <rect key="frame" x="0.0000" y="0.0000" width="357.0000" height="51.3333"/>
 
 </button>
@@ -380,13 +380,13 @@
 <stackView axis="vertical" alignment="fill" spacing="1" translatesAutoresizingMaskIntoConstraints="NO" id="language-copy">
 <rect key="frame" x="30.0000" y="0.0000" width="277.0000" height="39.3333"/>
 <subviews>
-<label opaque="NO" text="언어" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="language-label">
+<label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" opaque="NO" text="언어" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="language-label">
 <rect key="frame" x="0.0000" y="0.0000" width="277.0000" height="20.3333"/>
 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
 <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
 <color key="textColor" systemColor="labelColor"/>
 </label>
-<label opaque="NO" text="한국어" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="language-value">
+<label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" opaque="NO" text="한국어" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="language-value">
 <rect key="frame" x="0.0000" y="21.3333" width="277.0000" height="18.0000"/>
 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
 <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
@@ -405,7 +405,7 @@
 </imageView>
 </subviews>
 </stackView>
-<button buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="language-button">
+<button customClass="RoutusButton" customModule="Routus" customModuleProvider="target" buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="language-button">
 <rect key="frame" x="0.0000" y="0.0000" width="357.0000" height="51.3333"/>
 
 </button>
@@ -437,13 +437,13 @@
 <stackView axis="vertical" alignment="fill" spacing="1" translatesAutoresizingMaskIntoConstraints="NO" id="textSize-copy">
 <rect key="frame" x="30.0000" y="0.0000" width="277.0000" height="39.3333"/>
 <subviews>
-<label opaque="NO" text="글자 크기" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="textSize-label">
+<label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" opaque="NO" text="글자 크기" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="textSize-label">
 <rect key="frame" x="0.0000" y="0.0000" width="277.0000" height="20.3333"/>
 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
 <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
 <color key="textColor" systemColor="labelColor"/>
 </label>
-<label opaque="NO" text="다이나믹 타입" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="textSize-value">
+<label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" opaque="NO" text="다이나믹 타입" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="textSize-value">
 <rect key="frame" x="0.0000" y="21.3333" width="277.0000" height="18.0000"/>
 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
 <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
@@ -462,7 +462,7 @@
 </imageView>
 </subviews>
 </stackView>
-<button buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="textSize-button">
+<button customClass="RoutusButton" customModule="Routus" customModuleProvider="target" buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="textSize-button">
 <rect key="frame" x="0.0000" y="0.0000" width="357.0000" height="51.3333"/>
 
 </button>
@@ -494,13 +494,13 @@
 <stackView axis="vertical" alignment="fill" spacing="1" translatesAutoresizingMaskIntoConstraints="NO" id="location-copy">
 <rect key="frame" x="30.0000" y="0.0000" width="277.0000" height="62.0000"/>
 <subviews>
-<label opaque="NO" text="위치 권한" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="location-label">
+<label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" opaque="NO" text="위치 권한" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="location-label">
 <rect key="frame" x="0.0000" y="0.0000" width="277.0000" height="20.3333"/>
 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
 <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
 <color key="textColor" systemColor="labelColor"/>
 </label>
-<label opaque="NO" text="미결정" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="location-value">
+<label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" opaque="NO" text="미결정" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="location-value">
 <rect key="frame" x="0.0000" y="21.3333" width="277.0000" height="18.0000"/>
 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
 <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
@@ -509,7 +509,7 @@
 <view opaque="NO" translatesAutoresizingMaskIntoConstraints="NO" id="location-hint-container">
 <rect key="frame" x="0.0000" y="40.3333" width="277.0000" height="21.6667"/>
 <subviews>
-<label opaque="NO" text="설정 → 앱 → Routus → 위치에서 변경" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="location-settings-hint">
+<label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" opaque="NO" text="설정 → 앱 → Routus → 위치에서 변경" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="location-settings-hint">
 <rect key="frame" x="0.0000" y="6.0000" width="277.0000" height="15.6667"/>
 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
 <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
@@ -537,7 +537,7 @@
 </imageView>
 </subviews>
 </stackView>
-<button buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="location-button">
+<button customClass="RoutusButton" customModule="Routus" customModuleProvider="target" buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="location-button">
 <rect key="frame" x="0.0000" y="0.0000" width="357.0000" height="74.0000"/>
 <connections><action selector="locationButtonDidTap:" destination="YL0-QX-S75" eventType="touchUpInside" id="location-action"/></connections>
 </button>

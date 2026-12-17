@@ -19,10 +19,19 @@ final class QuickSearchConditionsViewController: UIViewController {
   /// 입력 컨트롤을 구성하고 기존 조건을 표시한다.
   override func viewDidLoad() {
     super.viewDidLoad()
-    /// 선택 상태에 따라 글자색을 지정할 시간과 예산 컨트롤이다.
+    /// 선택하지 않은 조건의 글자에 사용할 글꼴이다.
+    let normalFont = RoutusTypography.font(size: 13, weight: .medium)
+    /// 선택한 조건의 글자에 사용할 글꼴이다.
+    let selectedFont = RoutusTypography.font(size: 13, weight: .semibold)
     for control in [self.timeControl, self.budgetControl].compactMap({ $0 }) {
-      control.setTitleTextAttributes([.foregroundColor: UIColor.routusText], for: .normal)
-      control.setTitleTextAttributes([.foregroundColor: UIColor.white], for: .selected)
+      control.setTitleTextAttributes(
+        [.foregroundColor: UIColor.routusText, .font: normalFont],
+        for: .normal
+      )
+      control.setTitleTextAttributes(
+        [.foregroundColor: UIColor.white, .font: selectedFont],
+        for: .selected
+      )
     }
     /// 추천 제출 버튼의 글래스 스타일 설정이다.
     var submit = UIButton.Configuration.prominentGlass()

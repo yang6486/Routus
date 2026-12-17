@@ -39,13 +39,13 @@
                                     <view opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="favorites-header">
                                         <rect key="frame" x="0.0" y="0.0" width="1000" height="1000"/>
                                         <subviews>
-                                            <label opaque="NO" contentMode="scaleToFill" text="즐겨찾기" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="favorites-title">
+                                            <label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" opaque="NO" contentMode="scaleToFill" text="즐겨찾기" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="favorites-title">
                                                 <rect key="frame" x="0.0" y="0.0" width="1000" height="1000"/>
                                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 <fontDescription key="fontDescription" style="UICTFontTextStyleTitle2"/>
                                                 <color key="textColor" name="RoutusText"/>
                                             </label>
-                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="favorites-edit">
+                                            <button customClass="RoutusButton" customModule="Routus" customModuleProvider="target" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="favorites-edit">
                                                 <rect key="frame" x="0.0" y="0.0" width="1000" height="1000"/>
                                                 <constraints>
                                                     <constraint firstAttribute="height" constant="44" id="rts-005-id"/>
@@ -89,7 +89,7 @@
                                                             <rect key="frame" x="0.0" y="0.0" width="78" height="35"/>
                                                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                                             <subviews>
-                                                                <label opaque="NO" contentMode="scaleToFill" text="전체" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="category-title">
+                                                                <label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" opaque="NO" contentMode="scaleToFill" text="전체" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="category-title">
                                                                     <rect key="frame" x="0.0" y="0.0" width="1000" height="1000"/>
                                                                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                                     <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
@@ -151,7 +151,7 @@
                                                                         <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="3" translatesAutoresizingMaskIntoConstraints="NO" id="rts-025-id">
                                                                             <rect key="frame" x="0.0" y="0.0" width="1000" height="1000"/>
                                                                             <subviews>
-                                                                                <label opaque="NO" contentMode="scaleToFill" text="장소 이름" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="favorite-name">
+                                                                                <label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" opaque="NO" contentMode="scaleToFill" text="장소 이름" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="favorite-name">
                                                                                     <rect key="frame" x="0.0" y="0.0" width="1000" height="1000"/>
                                                                                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                                                     <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
@@ -160,13 +160,13 @@
                                                                                 <stackView opaque="NO" contentMode="scaleToFill" alignment="firstBaseline" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="favorite-metadata">
                                                                                     <rect key="frame" x="0.0" y="0.0" width="1000" height="1000"/>
                                                                                     <subviews>
-                                                                                        <label opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="252" text="★ 4.7" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="favorite-rating">
+                                                                                        <label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="252" text="★ 4.7" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="favorite-rating">
                                                                                             <rect key="frame" x="0.0" y="0.0" width="1000" height="1000"/>
                                                                                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                                                             <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
                                                                                             <color key="textColor" red="0.60999999999999999" green="0.34999999999999998" blue="0.080000000000000002" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                                                         </label>
-                                                                                        <label opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" text="300m" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="favorite-distance">
+                                                                                        <label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" text="300m" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="favorite-distance">
                                                                                             <rect key="frame" x="0.0" y="0.0" width="1000" height="1000"/>
                                                                                             <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                                                             <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
@@ -179,7 +179,7 @@
                                                                                     </subviews>
                                                                                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                                                 </stackView>
-                                                                                <label opaque="NO" contentMode="scaleToFill" text="추천 활동" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="favorite-activity">
+                                                                                <label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" opaque="NO" contentMode="scaleToFill" text="추천 활동" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="favorite-activity">
                                                                                     <rect key="frame" x="0.0" y="0.0" width="1000" height="1000"/>
                                                                                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                                                     <fontDescription key="fontDescription" style="UICTFontTextStyleCaption1"/>
@@ -226,7 +226,7 @@
                                                     <outlet property="delegate" destination="screen-vc" id="favorites-table-delegate"/>
                                                 </connections>
                                             </tableView>
-                                            <label opaque="NO" contentMode="scaleToFill" text="아직 저장한 장소가 없어요" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="favorite-status">
+                                            <label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" opaque="NO" contentMode="scaleToFill" text="아직 저장한 장소가 없어요" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="favorite-status">
                                                 <rect key="frame" x="0.0" y="0.0" width="1000" height="1000"/>
                                                 <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                 <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
@@ -250,7 +250,7 @@
                                             <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="favorites-footer">
                                                 <rect key="frame" x="0.0" y="0.0" width="1000" height="1000"/>
                                                 <subviews>
-                                                    <label opaque="NO" contentMode="scaleToFill" text="선택 0개" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="favorites-count">
+                                                    <label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" opaque="NO" contentMode="scaleToFill" text="선택 0개" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="favorites-count">
                                                         <rect key="frame" x="0.0" y="0.0" width="1000" height="1000"/>
                                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                         <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
@@ -260,7 +260,7 @@
                                                         <rect key="frame" x="0.0" y="0.0" width="1000" height="1000"/>
                                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                     </view>
-                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="favorites-delete">
+                                                    <button customClass="RoutusButton" customModule="Routus" customModuleProvider="target" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="favorites-delete">
                                                         <rect key="frame" x="0.0" y="0.0" width="1000" height="1000"/>
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="44" id="rts-049-id"/>

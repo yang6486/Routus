@@ -16,13 +16,13 @@
 <rect key="frame" x="0" y="0" width="393" height="420"/>
 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
 <subviews>
-<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="검색 결과" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="uYx-yY-kS3">
+<label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="검색 결과" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="uYx-yY-kS3">
 <rect key="frame" x="0.0" y="0.0" width="100" height="44"/>
 <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
 <color key="textColor" systemColor="labelColor"/>
 <nil key="highlightedColor"/>
 </label>
-<button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="PP7-kf-zun">
+<button customClass="RoutusButton" customModule="Routus" customModuleProvider="target" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="PP7-kf-zun">
 <rect key="frame" x="0.0" y="0.0" width="100" height="44"/>
 <state key="normal">
 <color key="titleColor" systemColor="labelColor"/>
@@ -36,7 +36,7 @@
 <action selector="closeDidTap:" destination="ResultsController" eventType="touchUpInside" id="33S-dd-N2X"/>
 </connections>
 </button>
-<button opaque="NO" contentMode="scaleToFill" buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="SheetConditionsButton">
+<button customClass="RoutusButton" customModule="Routus" customModuleProvider="target" opaque="NO" contentMode="scaleToFill" buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="SheetConditionsButton">
 <rect key="frame" x="20" y="64" width="100" height="44"/>
 <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
 <state key="normal" title="조건 수정"><color key="titleColor" name="BrandGreen"/></state>
@@ -48,7 +48,7 @@
 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="RecommendationNoticeStack">
 <rect key="frame" x="20" y="108" width="353" height="0.0"/>
 <subviews>
-<label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" text="AI 추천을 불러오지 못했어요. 조건에 맞는 장소를 먼저 보여드려요." textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="RecommendationNoticeLabel">
+<label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" text="AI 추천을 불러오지 못했어요. 조건에 맞는 장소를 먼저 보여드려요." textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="RecommendationNoticeLabel">
 <rect key="frame" x="0.0" y="0.0" width="353" height="0.0"/>
 <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
 <color key="textColor" systemColor="labelColor"/>
@@ -62,7 +62,7 @@
 <rect key="frame" x="0.0" y="0.0" width="393" height="48"/>
 <autoresizingMask key="autoresizingMask" widthSizable="YES"/>
 <subviews>
-<button opaque="NO" buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="MoreRecommendationsButton">
+<button customClass="RoutusButton" customModule="Routus" customModuleProvider="target" opaque="NO" buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="MoreRecommendationsButton">
 <rect key="frame" x="16" y="0.0" width="361" height="48"/>
 <buttonConfiguration key="configuration" style="filled" image="arrow.clockwise" catalog="system" title="다른 추천 보기" imagePadding="7" cornerStyle="capsule">
 <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -115,36 +115,36 @@
 <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" alignment="fill" distribution="fill" translatesAutoresizingMaskIntoConstraints="NO" id="YBe-Tv-Nxx">
 <rect key="frame" x="0.0" y="0.0" width="100" height="44"/>
 <subviews>
-<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="장소 이름" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="SLO-nM-liu">
+<label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="장소 이름" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="SLO-nM-liu">
 <rect key="frame" x="0.0" y="0.0" width="100" height="44"/>
 <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
 <color key="textColor" systemColor="labelColor"/>
 <nil key="highlightedColor"/>
 </label>
-<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="카테고리 · 거리" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Sff-R8-EF2">
+<label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="카테고리 · 거리" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Sff-R8-EF2">
 <rect key="frame" x="0.0" y="0.0" width="100" height="44"/>
 <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
 <color key="textColor" systemColor="secondaryLabelColor"/>
 <nil key="highlightedColor"/>
 </label>
-<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="주소" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="28N-nY-Ppd">
+<label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="주소" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="28N-nY-Ppd">
 <rect key="frame" x="0.0" y="0.0" width="100" height="44"/>
 <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
 <color key="textColor" systemColor="secondaryLabelColor"/>
 <nil key="highlightedColor"/>
 </label>
-<label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="추천 활동" lineBreakMode="tailTruncation" numberOfLines="2" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ResultActivityLabel">
+<label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" opaque="NO" userInteractionEnabled="NO" contentMode="left" text="추천 활동" lineBreakMode="tailTruncation" numberOfLines="2" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ResultActivityLabel">
 <rect key="frame" x="0.0" y="0.0" width="100" height="22"/>
 <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
 <color key="textColor" name="BrandGreen"/>
 </label>
-<label opaque="NO" userInteractionEnabled="NO" hidden="YES" contentMode="left" text="소요 약 30분 · 예상 1인 5,000원" lineBreakMode="wordWrap" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ResultRecommendationDetails">
+<label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" opaque="NO" userInteractionEnabled="NO" hidden="YES" contentMode="left" text="소요 약 30분 · 예상 1인 5,000원" lineBreakMode="wordWrap" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ResultRecommendationDetails">
 <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
 <color key="textColor" systemColor="secondaryLabelColor"/>
 </label>
 </subviews>
 </stackView>
-<button opaque="NO" contentMode="scaleToFill" buttonType="system" hidden="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ResultFavoriteButton">
+<button customClass="RoutusButton" customModule="Routus" customModuleProvider="target" opaque="NO" contentMode="scaleToFill" buttonType="system" hidden="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ResultFavoriteButton">
 <rect key="frame" x="0.0" y="0.0" width="44" height="44"/>
 <color key="tintColor" name="BrandGreen"/>
 <constraints>

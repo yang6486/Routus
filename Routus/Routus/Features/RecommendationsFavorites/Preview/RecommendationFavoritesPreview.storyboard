@@ -37,7 +37,7 @@
                             <mapView contentMode="scaleToFill" mapType="standard" translatesAutoresizingMaskIntoConstraints="NO" id="PrM-00-004">
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                             </mapView>
-                            <button contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="map-recommend">
+                            <button customClass="RoutusButton" customModule="Routus" customModuleProvider="target" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="map-recommend">
                                 <rect key="frame" x="12" y="649" width="180.66666666666666" height="110"/>
                                 <buttonConfiguration key="configuration" style="filled" title="AI 추천 받기 ✨" subtitle="지금 내 상황에 맞는 활동을 찾아봐요" titlePadding="6" cornerStyle="large" titleAlignment="leading">
                                     <fontDescription key="titleFontDescription" style="UICTFontTextStyleHeadline"/>

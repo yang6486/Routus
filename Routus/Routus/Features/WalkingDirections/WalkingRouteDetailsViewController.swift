@@ -73,7 +73,14 @@ extension WalkingRouteDetailsViewController: UITableViewDataSource {
     let cell = tableView.dequeueReusableCell(withIdentifier: "Step", for: indexPath)
     /// 긴 지명과 보행 안내를 여러 줄로 표시하는 기본 목록 형식이다.
     var content = cell.defaultContentConfiguration()
-    content.textProperties.font = .preferredFont(forTextStyle: .headline)
+    content.textProperties.font = RoutusTypography.preferred(
+      .headline,
+      compatibleWith: self.traitCollection
+    )
+    content.secondaryTextProperties.font = RoutusTypography.preferred(
+      .subheadline,
+      compatibleWith: self.traitCollection
+    )
     content.textProperties.numberOfLines = 0
     content.secondaryTextProperties.numberOfLines = 0
     content.secondaryTextProperties.color = .secondaryLabel

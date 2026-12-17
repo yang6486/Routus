@@ -27,7 +27,7 @@
                                                     <stackView translatesAutoresizingMaskIntoConstraints="NO" opaque="NO" axis="vertical" spacing="7" distribution="fill" id="question-text">
                                                         <color key="backgroundColor" white="0" alpha="0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace" />
                                                         <subviews>
-                                                            <label translatesAutoresizingMaskIntoConstraints="NO" opaque="NO" text="지금, 어떤 시간을&#10;보내고 싶나요?" textAlignment="center" numberOfLines="0" adjustsFontForContentSizeCategory="YES" lineBreakMode="wordWrap" id="question-title">
+                                                            <label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" translatesAutoresizingMaskIntoConstraints="NO" opaque="NO" text="지금, 어떤 시간을&#10;보내고 싶나요?" textAlignment="center" numberOfLines="0" adjustsFontForContentSizeCategory="YES" lineBreakMode="wordWrap" id="question-title">
                                                                 <fontDescription key="fontDescription" style="UICTFontTextStyleTitle2" />
                                                                 <color key="textColor" name="RoutusText" />
                                                                 <color key="backgroundColor" white="0" alpha="0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace" />
@@ -60,7 +60,7 @@
                                                                     <constraint firstAttribute="height" constant="17" id="time-heading-icon-height" />
                                                                 </constraints>
                                                             </imageView>
-                                                            <label translatesAutoresizingMaskIntoConstraints="NO" opaque="NO" text="남은 시간" textAlignment="natural" numberOfLines="0" adjustsFontForContentSizeCategory="YES" lineBreakMode="wordWrap" id="rts-032-id">
+                                                            <label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" translatesAutoresizingMaskIntoConstraints="NO" opaque="NO" text="남은 시간" textAlignment="natural" numberOfLines="0" adjustsFontForContentSizeCategory="YES" lineBreakMode="wordWrap" id="rts-032-id">
                                                                 <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline" />
                                                                 <color key="textColor" name="RoutusText" />
                                                                 <color key="backgroundColor" white="0" alpha="0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace" />
@@ -95,7 +95,7 @@
                                                                     <constraint firstAttribute="height" constant="17" id="budget-heading-icon-height" />
                                                                 </constraints>
                                                             </imageView>
-                                                            <label translatesAutoresizingMaskIntoConstraints="NO" opaque="NO" text="예산 (1인 기준)" textAlignment="natural" numberOfLines="0" adjustsFontForContentSizeCategory="YES" lineBreakMode="wordWrap" id="rts-035-id">
+                                                            <label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" translatesAutoresizingMaskIntoConstraints="NO" opaque="NO" text="예산 (1인 기준)" textAlignment="natural" numberOfLines="0" adjustsFontForContentSizeCategory="YES" lineBreakMode="wordWrap" id="rts-035-id">
                                                                 <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline" />
                                                                 <color key="textColor" name="RoutusText" />
                                                                 <color key="backgroundColor" white="0" alpha="0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace" />
@@ -130,7 +130,7 @@
                                                                     <constraint firstAttribute="height" constant="17" id="activity-heading-icon-height" />
                                                                 </constraints>
                                                             </imageView>
-                                                            <label translatesAutoresizingMaskIntoConstraints="NO" opaque="NO" text="하고 싶은 것 (복수 선택)" textAlignment="natural" numberOfLines="0" adjustsFontForContentSizeCategory="YES" lineBreakMode="wordWrap" id="rts-038-id">
+                                                            <label customClass="RoutusLabel" customModule="Routus" customModuleProvider="target" translatesAutoresizingMaskIntoConstraints="NO" opaque="NO" text="하고 싶은 것 (복수 선택)" textAlignment="natural" numberOfLines="0" adjustsFontForContentSizeCategory="YES" lineBreakMode="wordWrap" id="rts-038-id">
                                                                 <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline" />
                                                                 <color key="textColor" name="RoutusText" />
                                                                 <color key="backgroundColor" white="0" alpha="0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace" />
@@ -140,7 +140,7 @@
                                                     <stackView translatesAutoresizingMaskIntoConstraints="NO" opaque="NO" axis="horizontal" spacing="7" distribution="fillEqually" id="rts-040-id">
                                                         <color key="backgroundColor" white="0" alpha="0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace" />
                                                         <subviews>
-                                                            <button translatesAutoresizingMaskIntoConstraints="NO" opaque="NO" buttonType="system" tag="0" id="activity-0">
+                                                            <button customClass="RoutusButton" customModule="Routus" customModuleProvider="target" translatesAutoresizingMaskIntoConstraints="NO" opaque="NO" buttonType="system" tag="0" id="activity-0">
                                                                 <constraints>
                                                                     <constraint firstAttribute="height" id="rts-041-id" constant="44" />
                                                                 </constraints>
@@ -149,7 +149,7 @@
                                                                     <action selector="activityButtonDidTap:" destination="screen-vc" eventType="touchUpInside" id="rts-042-id" />
                                                                 </connections>
                                                             </button>
-                                                            <button translatesAutoresizingMaskIntoConstraints="NO" opaque="NO" buttonType="system" tag="1" id="activity-1">
+                                                            <button customClass="RoutusButton" customModule="Routus" customModuleProvider="target" translatesAutoresizingMaskIntoConstraints="NO" opaque="NO" buttonType="system" tag="1" id="activity-1">
                                                                 <constraints>
                                                                     <constraint firstAttribute="height" id="rts-043-id" constant="44" />
                                                                 </constraints>
@@ -158,7 +158,7 @@
                                                                     <action selector="activityButtonDidTap:" destination="screen-vc" eventType="touchUpInside" id="rts-044-id" />
                                                                 </connections>
                                                             </button>
-                                                            <button translatesAutoresizingMaskIntoConstraints="NO" opaque="NO" buttonType="system" tag="2" id="activity-2">
+                                                            <button customClass="RoutusButton" customModule="Routus" customModuleProvider="target" translatesAutoresizingMaskIntoConstraints="NO" opaque="NO" buttonType="system" tag="2" id="activity-2">
                                                                 <constraints>
                                                                     <constraint firstAttribute="height" id="rts-045-id" constant="44" />
                                                                 </constraints>
@@ -172,7 +172,7 @@
                                                     <stackView translatesAutoresizingMaskIntoConstraints="NO" opaque="NO" axis="horizontal" spacing="7" distribution="fillEqually" id="rts-047-id">
                                                         <color key="backgroundColor" white="0" alpha="0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace" />
                                                         <subviews>
-                                                            <button translatesAutoresizingMaskIntoConstraints="NO" opaque="NO" buttonType="system" tag="3" id="activity-3">
+                                                            <button customClass="RoutusButton" customModule="Routus" customModuleProvider="target" translatesAutoresizingMaskIntoConstraints="NO" opaque="NO" buttonType="system" tag="3" id="activity-3">
                                                                 <constraints>
                                                                     <constraint firstAttribute="height" id="rts-048-id" constant="44" />
                                                                 </constraints>
@@ -181,7 +181,7 @@
                                                                     <action selector="activityButtonDidTap:" destination="screen-vc" eventType="touchUpInside" id="rts-049-id" />
                                                                 </connections>
                                                             </button>
-                                                            <button translatesAutoresizingMaskIntoConstraints="NO" opaque="NO" buttonType="system" tag="4" id="activity-4">
+                                                            <button customClass="RoutusButton" customModule="Routus" customModuleProvider="target" translatesAutoresizingMaskIntoConstraints="NO" opaque="NO" buttonType="system" tag="4" id="activity-4">
                                                                 <constraints>
                                                                     <constraint firstAttribute="height" id="rts-050-id" constant="44" />
                                                                 </constraints>
@@ -190,7 +190,7 @@
                                                                     <action selector="activityButtonDidTap:" destination="screen-vc" eventType="touchUpInside" id="rts-051-id" />
                                                                 </connections>
                                                             </button>
-                                                            <button translatesAutoresizingMaskIntoConstraints="NO" opaque="NO" buttonType="system" tag="5" id="activity-5">
+                                                            <button customClass="RoutusButton" customModule="Routus" customModuleProvider="target" translatesAutoresizingMaskIntoConstraints="NO" opaque="NO" buttonType="system" tag="5" id="activity-5">
                                                                 <constraints>
                                                                     <constraint firstAttribute="height" id="rts-052-id" constant="44" />
                                                                 </constraints>
@@ -216,7 +216,7 @@
                                 <viewLayoutGuide key="contentLayoutGuide" id="scroll-content" />
                                 <viewLayoutGuide key="frameLayoutGuide" id="scroll-frame" />
                             </scrollView>
-                            <button translatesAutoresizingMaskIntoConstraints="NO" opaque="NO" buttonType="system" id="submit-button">
+                            <button customClass="RoutusButton" customModule="Routus" customModuleProvider="target" translatesAutoresizingMaskIntoConstraints="NO" opaque="NO" buttonType="system" id="submit-button">
                                 <constraints>
                                     <constraint firstAttribute="height" id="rts-009-id" constant="52" />
                                 </constraints>
