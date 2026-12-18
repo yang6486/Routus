@@ -16,6 +16,22 @@ struct PlaceDetailViewModel {
   /// 숫자를 한국어 표기 방식으로 표시하기 위한 지역 설정입니다.
   private let locale = Locale(identifier: "ko_KR")
 
+  /// 표시와 복사, 지도 검색에 함께 사용할 주소이며 대체 문구는 복사하지 않는다.
+  var address: String? {
+    /// 원본 주소 앞뒤의 줄바꿈과 공백만 제거한다.
+    let address = self.place.details?.address?.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard let address, !address.isEmpty, address != self.missingText else { return nil }
+    return address
+  }
+
+  /// 별점이 없을 때 리뷰 수와 평점 누락을 구분한다.
+  var ratingSummary: String {
+    if self.place.details?.rating == nil && self.place.details?.reviewCount == nil {
+      return "평점 \(self.missingText)"
+    }
+    return self.ratingText
+  }
+
   /// 상세에 전달된 좌표를 우선하고 행정 구역 중심은 목적지에서 제외한다.
   var destinationCoordinate: Coordinate? {
     if let point = self.coordinate {

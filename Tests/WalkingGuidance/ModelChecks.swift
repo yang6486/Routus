@@ -69,12 +69,14 @@ extension Checks {
     let model = PlaceDetailViewModel(place: self.place)
     try check(model.displayText(" \n ") == "정보 없음", "공백 처리")
     try check(model.ratingText == "정보 없음", "평점 누락")
+    try check(model.ratingSummary == "평점 정보 없음", "평점 대체 문구")
+    try check(model.address == nil, "없는 주소의 복사 허용")
     try check(model.priceText == "1인 가격 · 정보 없음", "가격 누락")
     try check(model.distanceText == nil, "거리 누락")
     try check(model.destinationCoordinate == nil, "행정 구역 중심을 목적지로 사용")
   }
 
-  /// 직선거리 단위와 무료·유료 가격, 목적지 전달을 확인한다.
+  /// 복사 가능한 주소와 직선거리 단위, 무료·유료 가격, 목적지 전달을 확인한다.
   ///
   /// - Throws: 표시 형식이나 목적지 정보가 바뀌면 실패한다.
   static func checkDetails() throws {
@@ -86,7 +88,7 @@ extension Checks {
         category: "문화",
         purpose: nil,
         details: .init(
-          address: nil,
+          address: price == 0 ? " 정보 없음 " : "  서울 성동구 성수이로 88\n",
           summary: nil,
           imageURL: nil,
           rating: 4.7,
@@ -97,6 +99,8 @@ extension Checks {
       )
       /// 거리 경계를 비교할 화면 상태다.
       var model = PlaceDetailViewModel(place: detail, distanceMeters: 999)
+      try check(model.address == (price == 0 ? nil : "서울 성동구 성수이로 88"), "복사할 주소")
+      try check(model.ratingSummary == model.ratingText, "평점 요약")
       try check(model.ratingText == "4.7 (리뷰 132개)", "평점과 리뷰")
       try check(model.priceText == (price == 0 ? "1인 무료" : "1인 8,500원"), "가격 표시")
       try check(model.distanceText == "직선거리 999m", "미터 표시")

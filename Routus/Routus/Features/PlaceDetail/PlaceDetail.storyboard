@@ -28,13 +28,13 @@
                                                     <accessibilityTraits key="traits" image="YES"/>
                                                 </accessibility>
                                                 <constraints>
-                                                    <constraint firstAttribute="height" secondItem="detail-photo" secondAttribute="width" multiplier="0.79" id="hero-height"/>
+                                                    <constraint firstAttribute="height" secondItem="detail-photo" secondAttribute="width" multiplier="0.70" id="hero-height"/>
                                                 </constraints>
                                             </imageView>
                                             <view userInteractionEnabled="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="detail-fade">
                                                 <rect key="frame" x="0.0000" y="0.0000" width="393.0000" height="251.6667"/>
                                                 <constraints>
-                                                    <constraint firstAttribute="height" secondItem="detail-fade" secondAttribute="width" multiplier="0.64" id="detail-visible-photo-height"/>
+                                                    <constraint firstAttribute="height" secondItem="detail-fade" secondAttribute="width" multiplier="0.55" id="detail-visible-photo-height"/>
                                                 </constraints>
                                             </view>
                                             <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="detail-paper">
@@ -62,32 +62,37 @@
                                                                     <stackView contentMode="scaleToFill" alignment="center" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="detail-meta">
                                                                         <rect key="frame" x="0.0000" y="42.0000" width="349.0000" height="18.0000"/>
                                                                         <subviews>
-                                                                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" image="star.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="rating-star">
-                                                                                <rect key="frame" x="0.0000" y="-0.6667" width="17.0000" height="17.3333"/>
-                                                                                <color key="tintColor" systemColor="systemOrangeColor"/>
-                                                                                <constraints>
-                                                                                    <constraint firstAttribute="height" constant="17" id="rating-star-height"/>
-                                                                                    <constraint firstAttribute="width" constant="17" id="rating-star-width"/>
-                                                                                </constraints>
-                                                                            </imageView>
-                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="253" text="4.7 (리뷰 132개)" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="detail-rating" customClass="RoutusLabel" customModule="Routus" customModuleProvider="target">
-                                                                                <rect key="frame" x="23.0000" y="0.0000" width="103.6667" height="18.0000"/>
-                                                                                <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
-                                                                                <nil key="highlightedColor"/>
-                                                                            </label>
-                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="252" text="·  카페" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="detail-category" customClass="RoutusLabel" customModule="Routus" customModuleProvider="target">
+                                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="252" text="카페" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="detail-category" customClass="RoutusLabel" customModule="Routus" customModuleProvider="target">
                                                                                 <rect key="frame" x="132.6667" y="0.0000" width="38.3333" height="18.0000"/>
-                                                                                <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+                                                                                <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
                                                                                 <color key="textColor" systemColor="secondaryLabelColor"/>
                                                                                 <nil key="highlightedColor"/>
                                                                             </label>
                                                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="meta-spacer">
                                                                                 <rect key="frame" x="177.0000" y="8.3333" width="172.0000" height="1.0000"/>
                                                                                 <constraints>
-                                                                                    <constraint firstAttribute="height" constant="1" id="meta-spacer-height"/>
+                                                                                    <constraint firstAttribute="height" priority="999" constant="1" id="meta-spacer-height"/>
                                                                                     <constraint firstAttribute="width" relation="greaterThanOrEqual" id="meta-spacer-width"/>
                                                                                 </constraints>
                                                                             </view>
+                                                                            <stackView contentMode="scaleToFill" alignment="center" spacing="5" translatesAutoresizingMaskIntoConstraints="NO" id="rating-group">
+                                                                                <rect key="frame" x="223" y="0" width="126" height="18"/>
+                                                                                <subviews>
+                                                                                    <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" image="star.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="rating-star">
+                                                                                        <rect key="frame" x="0.0000" y="-0.6667" width="17.0000" height="17.3333"/>
+                                                                                        <color key="tintColor" systemColor="systemOrangeColor"/>
+                                                                                        <constraints>
+                                                                                            <constraint firstAttribute="height" constant="17" id="rating-star-height"/>
+                                                                                            <constraint firstAttribute="width" priority="999" constant="17" id="rating-star-width"/>
+                                                                                        </constraints>
+                                                                                    </imageView>
+                                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="253" text="4.7 (리뷰 132개)" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" adjustsFontForContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="detail-rating" customClass="RoutusLabel" customModule="Routus" customModuleProvider="target">
+                                                                                        <rect key="frame" x="23.0000" y="0.0000" width="103.6667" height="18.0000"/>
+                                                                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+                                                                                        <nil key="highlightedColor"/>
+                                                                                    </label>
+                                                                                </subviews>
+                                                                            </stackView>
                                                                         </subviews>
                                                                     </stackView>
                                                                 </subviews>
@@ -123,6 +128,17 @@
                                                                                 <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
                                                                                 <nil key="highlightedColor"/>
                                                                             </label>
+                                                                            <button contentMode="scaleToFill" buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="detail-copy">
+                                                                                <rect key="frame" x="305" y="0" width="44" height="44"/>
+                                                                                <constraints>
+                                                                                    <constraint firstAttribute="width" priority="999" constant="44" id="copy-width"/>
+                                                                                    <constraint firstAttribute="height" constant="44" id="copy-height"/>
+                                                                                </constraints>
+                                                                                <buttonConfiguration key="configuration" style="plain" image="doc.on.doc" catalog="system"/>
+                                                                                <connections>
+                                                                                    <action selector="copyAddress" destination="Y6W-OH-hqX" eventType="touchUpInside" id="copy-address-action"/>
+                                                                                </connections>
+                                                                            </button>
                                                                         </subviews>
                                                                     </stackView>
                                                                     <stackView contentMode="scaleToFill" alignment="center" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="row-hours">
@@ -216,7 +232,9 @@
                                                                 <constraints>
                                                                     <constraint firstItem="map-pin" firstAttribute="centerX" secondItem="detail-map" secondAttribute="centerX" id="map-pin-x"/>
                                                                     <constraint firstItem="map-pin" firstAttribute="bottom" secondItem="detail-map" secondAttribute="centerY" constant="5.5" id="map-pin-y"/>
-                                                                    <constraint firstAttribute="height" constant="168" id="map-height"/>
+                                                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="168" id="map-height"/>
+                                                                    <constraint firstAttribute="height" priority="750" constant="168" id="map-preferred-height"/>
+                                                                    <constraint firstItem="map-message" firstAttribute="top" relation="greaterThanOrEqual" secondItem="detail-map" secondAttribute="top" constant="12" id="map-message-padding"/>
                                                                     <constraint firstItem="detail-kakao-map" firstAttribute="top" secondItem="detail-map" secondAttribute="top" id="kakao-map-top"/>
                                                                     <constraint firstItem="detail-kakao-map" firstAttribute="leading" secondItem="detail-map" secondAttribute="leading" id="kakao-map-leading"/>
                                                                     <constraint firstItem="detail-kakao-map" firstAttribute="bottom" secondItem="detail-map" secondAttribute="bottom" id="kakao-map-bottom"/>
@@ -227,21 +245,6 @@
                                                                     <constraint firstItem="map-message" firstAttribute="trailing" relation="lessThanOrEqual" secondItem="detail-map" secondAttribute="trailing" constant="-16" id="map-message-right"/>
                                                                 </constraints>
                                                             </view>
-                                                            <button contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="detail-route" customClass="ProminentGlassButton" customModule="Routus" customModuleProvider="target">
-                                                                <rect key="frame" x="0.0000" y="398.3333" width="349.0000" height="52.0000"/>
-                                                                <constraints>
-                                                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="52" id="route-min-height"/>
-                                                                </constraints>
-                                                                <state key="normal" title="길찾기"/>
-                                                                <buttonConfiguration key="configuration" style="plain" image="arrow.turn.up.right" catalog="system" title="길찾기" imagePadding="8" cornerStyle="capsule">
-                                                                    <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                                                    <color key="baseBackgroundColor" name="RoutusAccent"/>
-                                                                    <directionalEdgeInsets key="contentInsets" top="13" leading="18" bottom="13" trailing="18"/>
-                                                                </buttonConfiguration>
-                                                                <connections>
-                                                                    <action selector="startWalkingRoute" destination="Y6W-OH-hqX" eventType="touchUpInside" id="detail-route-action"/>
-                                                                </connections>
-                                                            </button>
                                                         </subviews>
                                                     </stackView>
                                                 </subviews>
@@ -253,7 +256,7 @@
                                                     <constraint firstItem="place-information-background" firstAttribute="leading" secondItem="detail-paper" secondAttribute="leading" id="place-information-paper-leading"/>
                                                     <constraint firstItem="place-information-background" firstAttribute="height" secondItem="place-information-background" secondAttribute="width" multiplier="594:393" id="place-information-paper-height"/>
                                                     <constraint firstItem="place-information-background" firstAttribute="trailing" secondItem="detail-paper" secondAttribute="trailing" id="place-information-paper-trailing"/>
-                                                    <constraint firstItem="detail-body" firstAttribute="bottom" relation="lessThanOrEqual" secondItem="detail-paper" secondAttribute="bottom" constant="-26" id="body-bottom"/>
+                                                    <constraint firstItem="detail-body" firstAttribute="bottom" relation="lessThanOrEqual" secondItem="detail-paper" secondAttribute="bottom" constant="-16" id="body-bottom"/>
                                                     <constraint firstItem="detail-body" firstAttribute="leading" secondItem="detail-paper" secondAttribute="leading" constant="22" id="body-leading"/>
                                                     <constraint firstItem="detail-body" firstAttribute="top" secondItem="detail-paper" secondAttribute="top" constant="30" id="body-top"/>
                                                     <constraint firstItem="detail-body" firstAttribute="trailing" secondItem="detail-paper" secondAttribute="trailing" constant="-22" id="body-trailing"/>
@@ -287,6 +290,25 @@
                                 <viewLayoutGuide key="contentLayoutGuide" id="detail-content-guide"/>
                                 <viewLayoutGuide key="frameLayoutGuide" id="detail-frame-guide"/>
                             </scrollView>
+                            <button contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="detail-route" customClass="ProminentGlassButton" customModule="Routus" customModuleProvider="target">
+                                <rect key="frame" x="22.0000" y="758.0000" width="349.0000" height="52.0000"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="52" id="route-min-height"/>
+                                </constraints>
+                                <state key="normal" title="길찾기"/>
+                                <buttonConfiguration key="configuration" style="plain" image="arrow.turn.up.right" catalog="system" title="길찾기" imagePadding="8" cornerStyle="capsule">
+                                    <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <color key="baseBackgroundColor" name="RoutusAccent"/>
+                                    <directionalEdgeInsets key="contentInsets" top="13" leading="18" bottom="13" trailing="18"/>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="startWalkingRoute" destination="Y6W-OH-hqX" eventType="touchUpInside" id="detail-route-action"/>
+                                </connections>
+                            </button>
+                            <view userInteractionEnabled="NO" alpha="0.0" translatesAutoresizingMaskIntoConstraints="NO" id="detail-bar-background">
+                                <rect key="frame" x="0" y="0" width="393" height="119"/>
+                                <color key="backgroundColor" name="CardPaper"/>
+                            </view>
                             <button contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="detail-back" customClass="GlassButton" customModule="Routus" customModuleProvider="target">
                                 <rect key="frame" x="16.0000" y="67.0000" width="44.0000" height="44.0000"/>
                                 <constraints>
@@ -295,7 +317,7 @@
                                 </constraints>
                                 <state key="normal" image="chevron.left" catalog="system"/>
                                 <buttonConfiguration key="configuration" style="plain" image="chevron.left" catalog="system" cornerStyle="capsule">
-                                    <color key="baseForegroundColor" systemColor="labelColor"/>
+                                    <color key="baseForegroundColor" systemColor="secondaryLabelColor"/>
                                 </buttonConfiguration>
                                 <connections>
                                     <action selector="goBack" destination="Y6W-OH-hqX" eventType="touchUpInside" id="detail-back-action"/>
@@ -318,17 +340,29 @@
                         <viewLayoutGuide key="safeArea" id="detail-safe-area"/>
                         <color key="backgroundColor" name="CardPaper"/>
                         <constraints>
-                            <constraint firstItem="detail-back" firstAttribute="leading" secondItem="detail-safe-area" secondAttribute="leading" constant="16" id="detail-back-leading"/>
+                            <constraint firstItem="detail-bar-background" firstAttribute="top" secondItem="detail-root" secondAttribute="top" id="bar-top"/>
+                        <constraint firstItem="detail-bar-background" firstAttribute="leading" secondItem="detail-root" secondAttribute="leading" id="bar-leading"/>
+                        <constraint firstItem="detail-bar-background" firstAttribute="trailing" secondItem="detail-root" secondAttribute="trailing" id="bar-trailing"/>
+                        <constraint firstItem="detail-bar-background" firstAttribute="bottom" secondItem="detail-back" secondAttribute="bottom" constant="8" id="bar-bottom"/>
+                        <constraint firstItem="detail-back" firstAttribute="leading" secondItem="detail-safe-area" secondAttribute="leading" constant="16" id="detail-back-leading"/>
                             <constraint firstItem="detail-back" firstAttribute="top" secondItem="detail-safe-area" secondAttribute="top" constant="8" id="detail-back-top"/>
                             <constraint firstItem="detail-favorite" firstAttribute="top" secondItem="detail-safe-area" secondAttribute="top" constant="8" id="detail-favorite-top"/>
                             <constraint firstItem="detail-favorite" firstAttribute="trailing" secondItem="detail-safe-area" secondAttribute="trailing" constant="-16" id="detail-favorite-trailing"/>
-                            <constraint firstItem="detail-scroll" firstAttribute="bottom" secondItem="detail-safe-area" secondAttribute="bottom" id="scroll-bottom"/>
+                            <constraint firstItem="detail-scroll" firstAttribute="bottom" secondItem="detail-route" secondAttribute="top" constant="-12" id="scroll-bottom"/>
+                        <constraint firstItem="detail-route" firstAttribute="bottom" secondItem="detail-safe-area" secondAttribute="bottom" constant="-8" id="route-bottom"/>
+                        <constraint firstItem="detail-route" firstAttribute="leading" secondItem="detail-safe-area" secondAttribute="leading" constant="22" id="route-leading"/>
+                        <constraint firstItem="detail-route" firstAttribute="trailing" secondItem="detail-safe-area" secondAttribute="trailing" constant="-22" id="route-trailing"/>
                             <constraint firstItem="detail-scroll" firstAttribute="leading" secondItem="detail-root" secondAttribute="leading" id="scroll-leading"/>
                             <constraint firstItem="detail-scroll" firstAttribute="top" secondItem="detail-root" secondAttribute="top" id="scroll-top"/>
                             <constraint firstItem="detail-scroll" firstAttribute="trailing" secondItem="detail-root" secondAttribute="trailing" id="scroll-trailing"/>
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="barBackground" destination="detail-bar-background" id="outlet-bar"/>
+                        <outlet property="copyButton" destination="detail-copy" id="outlet-copy"/>
+                        <outlet property="metadataStack" destination="detail-meta" id="outlet-meta"/>
+                        <outlet property="metadataSpacer" destination="meta-spacer" id="outlet-meta-spacer"/>
+                        <outlet property="ratingStar" destination="rating-star" id="outlet-star"/>
                         <outlet property="addressLabel" destination="detail-address" id="outlet-detail-address"/>
                         <segue destination="directions-reference" kind="show" identifier="ShowWalkingDirections" id="detail-route-segue"/>
                         <outlet property="backButton" destination="detail-back" id="outlet-detail-back"/>
@@ -369,6 +403,7 @@
         </scene>
     </scenes>
     <resources>
+        <image name="doc.on.doc" catalog="system" width="128" height="128"/>
         <image name="place-information" width="393" height="594"/>
         <image name="PlaceDetailRest" width="1536" height="1024"/>
         <image name="chevron.left" catalog="system" width="93" height="128"/>

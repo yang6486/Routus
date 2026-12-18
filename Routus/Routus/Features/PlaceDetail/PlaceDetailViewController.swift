@@ -17,6 +17,8 @@ final class PlaceDetailViewController: UIViewController {
   @IBOutlet private weak var heroImageView: UIImageView!
   /// 사진 위 버튼이 잘 보이도록 그라데이션을 담는 뷰입니다.
   @IBOutlet private weak var heroFadeView: UIView!
+  /// 사진이 사라질 때 상단 버튼과 스크롤 본문을 분리하는 배경이다.
+  @IBOutlet private weak var barBackground: UIView!
 
   /// 이전 화면으로 돌아가는 버튼입니다.
   @IBOutlet private weak var backButton: UIButton!
@@ -24,6 +26,14 @@ final class PlaceDetailViewController: UIViewController {
   @IBOutlet private weak var favoriteButton: UIButton!
   /// 선택한 장소까지 도보 길찾기를 요청하는 버튼입니다.
   @IBOutlet private weak var routeButton: UIButton!
+  /// 실제 주소가 있을 때만 제공하는 복사 버튼이다.
+  @IBOutlet private weak var copyButton: UIButton!
+  /// 분류와 별점을 글자 크기에 따라 한 줄 또는 두 행으로 표시한다.
+  @IBOutlet private weak var metadataStack: UIStackView!
+  /// 가로 배치에서 분류와 평점 사이의 여백을 채운다.
+  @IBOutlet private weak var metadataSpacer: UIView!
+  /// 실제 별점이 있는 장소에서만 표시하는 아이콘이다.
+  @IBOutlet private weak var ratingStar: UIImageView!
 
   /// 장소 이름을 표시합니다.
   @IBOutlet private weak var placeNameLabel: UILabel!
@@ -69,6 +79,8 @@ final class PlaceDetailViewController: UIViewController {
 
   /// 장소가 바뀌면 취소할 대표 사진 다운로드 작업입니다.
   private var photoTask: Task<Void, Never>?
+  /// 주소 복사 확인 표시를 잠시 후 원래 아이콘으로 되돌린다.
+  private var copyFeedbackTask: Task<Void, Never>?
   /// 이전 지도 응답이 새 장소를 덮어쓰지 않도록 취소할 수 있는 조회 작업입니다.
   private var mapTask: Task<Void, Never>?
   /// 주소 검색과 미니 지도 조회에 공통 카카오 REST API 키를 사용하는 서비스입니다.
@@ -79,8 +91,10 @@ final class PlaceDetailViewController: UIViewController {
   /// 대표 사진 상단을 어둡게 만드는 그라데이션 레이어입니다.
   private let heroFade = CAGradientLayer()
 
-  /// 사진 위에 밝은 상태 표시줄을 사용합니다.
-  override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
+  /// 사진 위에서는 밝은 글자를 사용하고 본문 위에서는 시스템 명암을 따른다.
+  override var preferredStatusBarStyle: UIStatusBarStyle {
+    (self.barBackground?.alpha ?? 0) > 0.5 ? .default : .lightContent
+  }
 
   /// 상세 화면으로 이동할 때 하단 탭을 숨기도록 설정합니다.
   override func awakeFromNib() {
@@ -138,10 +152,11 @@ final class PlaceDetailViewController: UIViewController {
     }
   }
 
-  /// 사진 영역 크기에 맞춰 그라데이션 범위를 갱신합니다.
+  /// 사진 영역 크기에 맞춰 그라데이션과 상단 배경을 갱신한다.
   override func viewDidLayoutSubviews() {
     super.viewDidLayoutSubviews()
     self.heroFade.frame = self.heroFadeView.bounds
+    self.updateBarBackground()
   }
 
   /// 검색 결과를 상세 화면에 표시하고 저장과 길찾기에 원본 장소를 전달합니다.
@@ -190,9 +205,10 @@ final class PlaceDetailViewController: UIViewController {
 
   // MARK: - Appearance
 
-  /// 지도와 사진 위 버튼, 길찾기 버튼의 모양을 설정합니다.
+  /// 사진과 지도, 고정 버튼 및 시스템 글자 크기에 맞춘 정보 배치를 설정한다.
   private func styleScreen() {
     self.scrollView.contentInsetAdjustmentBehavior = .never
+    self.scrollView.delegate = self
     self.mapContainer.layer.cornerRadius = 15
     self.mapContainer.clipsToBounds = true
     self.mapContainer.backgroundColor = UIColor { traits in
@@ -207,13 +223,37 @@ final class PlaceDetailViewController: UIViewController {
     self.heroFadeView.layer.addSublayer(self.heroFade)
 
     self.backButton.accessibilityLabel = "뒤로"
+    self.backButton.configuration?.preferredSymbolConfigurationForImage =
+      UIImage.SymbolConfiguration(pointSize: 17, weight: .semibold)
+    self.copyButton.accessibilityLabel = "주소 복사"
+    self.copyButton.tintColor = .label
+    self.copyButton.configuration?.preferredSymbolConfigurationForImage =
+      UIImage.SymbolConfiguration(pointSize: 16, weight: .medium)
+    self.mapImageView.isAccessibilityElement = true
+    self.heroImageView.isAccessibilityElement = true
+    self.mapPin.isAccessibilityElement = false
+    self.ratingStar.isAccessibilityElement = false
+    self.updateMetadataLayout()
+    self.registerForTraitChanges([UITraitPreferredContentSizeCategory.self]) {
+      (controller: PlaceDetailViewController, _: UITraitCollection) in
+      controller.updateMetadataLayout()
+    }
     self.placeNameLabel.accessibilityTraits.insert(.header)
     self.placeNameLabel.font = UIFontMetrics(forTextStyle: .title1).scaledFont(
-      for: AppFont.font(size: 30, weight: .bold)
+      for: AppFont.font(size: 28, weight: .bold)
     )
   }
 
-  /// 장소 정보와 접근성 문구를 갱신하고 사진과 지도 조회를 시작합니다.
+  /// 큰 글씨에서 분류와 리뷰를 각각 한 행에 표시해 가로 공간을 확보한다.
+  private func updateMetadataLayout() {
+    /// 접근성 글자 크기에서는 가로 여백을 제거한다.
+    let stacked = self.traitCollection.preferredContentSizeCategory.isAccessibilityCategory
+    self.metadataSpacer.isHidden = stacked
+    self.metadataStack.axis = stacked ? .vertical : .horizontal
+    self.metadataStack.alignment = stacked ? .fill : .center
+  }
+
+  /// 장소별 정보와 접근성 설명을 갱신하고 이전 장소의 복사 표시를 초기화한다.
   private func render() {
     /// 화면에 반영할 상세 상태입니다.
     guard let viewModel = self.viewModel else { return }
@@ -221,10 +261,15 @@ final class PlaceDetailViewController: UIViewController {
     /// 상세 문구와 대표 사진을 표시할 장소입니다.
     let place = viewModel.place
     self.placeNameLabel.text = place.name
-    self.ratingLabel.text = viewModel.ratingText
-    self.categoryLabel.text = "·  \(place.category)"
+    self.ratingStar.isHidden = place.details?.rating == nil
+    self.ratingLabel.text = viewModel.ratingSummary
+    self.ratingLabel.textColor = self.ratingStar.isHidden ? .secondaryLabel : .label
+    self.categoryLabel.text = viewModel.displayText(place.category)
     self.summaryLabel.text = viewModel.displayText(place.details?.summary)
-    self.addressLabel.text = viewModel.displayText(place.details?.address)
+    self.copyFeedbackTask?.cancel()
+    self.copyButton.configuration?.image = UIImage(systemName: "doc.on.doc")
+    self.copyButton.isHidden = viewModel.address == nil
+    self.addressLabel.text = viewModel.address ?? viewModel.missingText
     self.openingHoursLabel.text = viewModel.displayText(place.details?.openingHoursText)
     self.priceLabel.text = viewModel.priceText
     self.distanceLabel.text = viewModel.distanceText
@@ -234,7 +279,9 @@ final class PlaceDetailViewController: UIViewController {
     /// 화면 읽기 기능으로 안내할 영업시간입니다.
     let openingHours = self.openingHoursLabel.text ?? ""
     self.openingHoursLabel.accessibilityLabel = "영업시간, \(openingHours)"
-    self.ratingLabel.accessibilityLabel = "평점, \(viewModel.ratingText)"
+    self.ratingLabel.accessibilityLabel = self.ratingStar.isHidden
+      ? viewModel.ratingSummary
+      : "평점, \(viewModel.ratingText)"
     self.renderFavorite(isSaved: viewModel.isFavorite)
     self.renderPhoto(for: place)
     self.renderMap(for: viewModel)
@@ -291,11 +338,10 @@ final class PlaceDetailViewController: UIViewController {
     self.mapImageView.isHidden = true
     self.mapPlaceholder.isHidden = false
     /// 좌표가 없을 때 검색할 주소입니다.
-    let address = viewModel.place.details?.address?
-      .trimmingCharacters(in: .whitespacesAndNewlines)
+    let address = viewModel.address
     /// 미니 지도와 안내에 공통으로 사용할 정확한 장소 좌표다.
     let coordinate = viewModel.destinationCoordinate
-    guard coordinate != nil || address?.isEmpty == false else {
+    guard coordinate != nil || address != nil else {
       self.mapMessageLabel.text = "위치 정보 없음"
       return
     }
@@ -412,6 +458,20 @@ final class PlaceDetailViewController: UIViewController {
     }
   }
 
+  /// 실제 주소를 복사하고 확인 표시와 화면 읽기 안내를 제공한다.
+  @IBAction private func copyAddress() {
+    guard let address = self.viewModel?.address else { return }
+    UIPasteboard.general.string = address
+    self.copyFeedbackTask?.cancel()
+    self.copyButton.configuration?.image = UIImage(systemName: "checkmark")
+    UIAccessibility.post(notification: .announcement, argument: "주소를 복사했어요.")
+    self.copyFeedbackTask = Task { [weak self] in
+      try? await Task.sleep(for: .seconds(1.5))
+      guard !Task.isCancelled else { return }
+      self?.copyButton.configuration?.image = UIImage(systemName: "doc.on.doc")
+    }
+  }
+
   /// 하단 길찾기 버튼을 누르면 출발지를 확인한 뒤 길찾기를 연다.
   @IBAction private func startWalkingRoute() {
     /// 현재 상세 화면에서 선택한 목적지입니다.
@@ -435,6 +495,29 @@ final class PlaceDetailViewController: UIViewController {
     let alert = UIAlertController(title: message, message: nil, preferredStyle: .alert)
     alert.addAction(UIAlertAction(title: "확인", style: .default))
     self.present(alert, animated: true)
+  }
+}
+
+/// 사진과 본문이 지나갈 때 상단 조작 영역의 가독성을 유지한다.
+extension PlaceDetailViewController: UIScrollViewDelegate {
+  /// 스크롤 위치에 따라 상단 배경을 갱신한다.
+  ///
+  /// - Parameter scrollView: 장소 상세 본문을 표시하는 스크롤 뷰다.
+  func scrollViewDidScroll(_ scrollView: UIScrollView) {
+    self.updateBarBackground()
+  }
+
+  /// 사진 하단이 상단 버튼에 닿기 전 32포인트 구간에서 배경을 드러낸다.
+  private func updateBarBackground() {
+    /// 상단 조작 영역과 사진 하단 사이에 남은 높이(포인트)다.
+    let gap = self.heroFadeView.convert(self.heroFadeView.bounds, to: self.barBackground).maxY
+      - self.barBackground.bounds.height
+    /// 상태 표시줄 명암 전환 지점을 지났는지 확인하기 위한 이전 값이다.
+    let wasOpaque = self.barBackground.alpha > 0.5
+    self.barBackground.alpha = min(1, max(0, 1 - gap / 32))
+    if wasOpaque != (self.barBackground.alpha > 0.5) {
+      self.setNeedsStatusBarAppearanceUpdate()
+    }
   }
 }
 
