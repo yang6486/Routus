@@ -68,7 +68,7 @@ extension Checks {
     try await self.checkMarkerReturn(mode: .keyword, open: true)
   }
 
-  /// 두 번째 추천 묶음의 목록을 접은 뒤 마커에서 진입한다.
+  /// 더보기로 펼친 추천 목록을 닫은 뒤 마지막 마커에서 진입한다.
   ///
   /// - Throws: 이전 추천 묶음과 스크롤이 남아 있으면 실패한다.
   static func checkRecommendationMarker() async throws {
@@ -114,7 +114,7 @@ extension Checks {
   private static func checkMarkerReturn(mode: PlaceSearchMode, open: Bool) async throws {
     /// 검색 결과와 재검색 횟수를 기록할 서비스다.
     let search = Search()
-    search.places = self.markerPlaces(count: mode == .conditions ? 12 : 2)
+    search.places = self.markerPlaces(count: mode == .conditions ? 10 : 2)
     /// 위치 수신의 중단과 재개를 관찰할 센서다.
     let tracker = Tracker()
     /// 같은 경로를 불필요하게 다시 요청하는지 확인할 서비스다.
@@ -148,8 +148,8 @@ extension Checks {
     try await self.wait("결과 목록이 열리지 않음") { model.isResultsSheetVisible }
     if mode == .conditions { model.showMoreRecommendations() }
 
-    /// 현재 페이지에 나와야 하는 장소와 순서다.
-    let expected = Array(search.places.suffix(2))
+    /// 더보기 이후에도 처음 공개한 장소를 포함하는 전체 목록이다.
+    let expected = search.places
     model.resultsScrollOffset = 87
     if !open { model.handleBlankMapTap() }
     try check(model.isResultsSheetVisible == open, "상세 진입 전 목록 상태")
@@ -161,7 +161,7 @@ extension Checks {
     _ = model.consumePendingCameraTarget()
     model.updateCamera(camera)
     /// 실제 마커 선택과 같은 방식으로 화면의 장소 식별자를 조회한다.
-    let markerID = expected[1].id
+    let markerID = expected[expected.count - 1].id
     guard let target = model.visiblePlaces.first(where: { $0.id == markerID }) else {
       throw Failure(description: "선택한 마커의 장소 누락")
     }

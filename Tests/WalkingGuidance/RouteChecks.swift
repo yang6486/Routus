@@ -199,11 +199,11 @@ extension Checks {
 
 /// 안내를 시작하지 않고 상세에서 뒤로 가는 흐름을 확인한다.
 extension Checks {
-  /// 추천 두 번째 페이지와 목록 표시 상태를 재검색 없이 복원한다.
+  /// 추천 목록의 펼침과 표시 상태를 재검색 없이 복원한다.
   ///
-  /// - Throws: 결과의 순서나 페이지 또는 기존 목록 상태가 달라지면 실패한다.
+  /// - Throws: 결과의 순서나 펼침 또는 기존 목록 상태가 달라지면 실패한다.
   static func checkResults() async throws {
-    /// 두 페이지 분량의 가상 결과를 제공하는 검색 서비스다.
+    /// 한 묶음의 최대 표시 수를 넘는 가상 결과를 제공하는 검색 서비스다.
     let search = Search()
     search.places = (0..<12).map { index in
       Place(
@@ -224,7 +224,13 @@ extension Checks {
     )
     model.submitSearch(.conditions(center: self.start, keyword: nil, filters: SearchFilters()))
     try await self.wait("추천 목록 로딩 실패") { model.canShowMoreRecommendations }
+    try check(model.places == Array(search.places.prefix(3)), "최초 추천 수 또는 순서 변경")
+    model.prepareForDetailEntry()
     model.showMoreRecommendations()
+    model.restoreAfterDetail()
+    try check(model.canShowMoreRecommendations, "상세 진입 전 접힌 상태 복원 실패")
+    model.showMoreRecommendations()
+    try check(!model.canShowMoreRecommendations, "펼친 뒤 더보기 노출")
     for open in [true, false] {
       if !open { model.closeSheet() }
       model.resultsScrollOffset = 24
@@ -238,7 +244,7 @@ extension Checks {
       }
       try check(model.isSheetOpen != open, "복원 전 목록 상태 변경 실패")
       model.restoreAfterDetail()
-      try check(model.places.map(\.id) == ["10", "11"], "추천 순서 또는 페이지 변경")
+      try check(model.places == Array(search.places.prefix(10)), "추천 순서 또는 펼침 변경")
       try check(model.isSheetOpen == open, "목록 열림 상태 변경")
       try check(model.resultsScrollOffset == 24, "목록 스크롤 복원 실패")
       try check(search.count == 1, "상세 복귀 시 검색 재실행")

@@ -133,6 +133,11 @@ extension Checks {
       throw Failure(description: "추천 상세 일정 누락")
     }
     try check(context.candidates.count == 10 && context.budget == 10000, "비교 후보와 예산")
+    try self.checkRecommendationPage(
+      places: context.candidates,
+      now: now,
+      deadline: input.deadline
+    )
     try check(context.candidates.map { $0.recommendation?.rank } == Array(1...10), "순위 변경")
     try check(context.hoursVerified && schedule.isEstimated, "선택 지역과 영업 확인")
     try check(schedule.origin == self.end && schedule.deadline == input.deadline, "출발지와 마감")
@@ -157,6 +162,48 @@ extension Checks {
     map.restoreAfterDetail()
     map.submitSearch(.nearby(center: self.end))
     try check(map.recommendationContext(for: place) == nil, "주변 검색에 이전 일정 노출")
+  }
+
+  /// 공통 응답의 공개 범위와 숨김 및 마감 경계에서의 순서를 검사한다.
+  ///
+  /// - Parameters:
+  ///   - places: 한 시간 조건을 통과한 공통 예시 열 곳이다.
+  ///   - now: 공통 예시의 검색 시각이다.
+  ///   - deadline: 최초 제출 시 정한 마감 시각이다.
+  /// - Throws: 공개 범위나 비교 후보, 제외 사유가 달라지면 실패한다.
+  private static func checkRecommendationPage(places: [Place], now: Date, deadline: Date) throws {
+    for count in [0, 1, 3, 4, 10] {
+      /// 응답 개수별 더보기 동작을 검증할 추천 목록이다.
+      var page = RecommendationResultsPage(
+        places: Array(places.prefix(count)),
+        deadline: deadline,
+        departureAt: now
+      )
+      try check(page.visiblePlaces == Array(places.prefix(min(count, 3))), "최초 공개 범위")
+      try check(page.canExpand == (count > 3), "더보기 표시 조건")
+      try check(page.remainingCount == max(0, count - 3), "더보기 개수")
+      page.expand()
+      page.expand()
+      try check(page.visiblePlaces == Array(places.prefix(count)), "펼침 후 순서 변경")
+      try check(!page.canExpand && page.remainingCount == 0, "더보기 중복")
+    }
+
+    /// 첫 후보의 종료 시각이 마감과 정확히 일치하는 출발 시각이다.
+    let boundary = deadline.addingTimeInterval(-1500)
+    /// 숨김과 만료를 별도로 전달하는지 확인할 추천 묶음이다.
+    var page = RecommendationResultsPage(places: places, deadline: deadline, departureAt: now)
+    try check(page.eligiblePlaces == places, "펼치기 전 비교 후보 누락")
+    page.hide(placeID: places[1].id)
+    try check(page.visiblePlaceIDs == [places[0].id, places[2].id, places[3].id], "숨김 후 순서")
+    try check(page.hiddenPlaceIDs == [places[1].id] && page.remainingCount == 6, "숨김 누락")
+    page.expand()
+    page.removeExpiredPlaces(departureAt: boundary, deadline: deadline)
+    try check(page.visiblePlaces.first == places[0], "마감과 일치하는 후보 제외")
+    page.removeExpiredPlaces(departureAt: boundary.addingTimeInterval(1), deadline: deadline)
+    try check(page.expiredPlaceIDs.contains(places[0].id), "마감 1초 초과 후보 유지")
+    try check(page.expiredPlaceIDs.isDisjoint(with: page.hiddenPlaceIDs), "숨김과 만료 혼동")
+    page.removeExpiredPlaces(departureAt: deadline, deadline: deadline)
+    try check(page.visiblePlaces.isEmpty && !page.canExpand, "전체 만료 후 후보 잔존")
   }
 
   /// 이유가 없는 조건 기준 추천도 마감 경계까지 상세 일정을 제공한다.
