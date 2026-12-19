@@ -133,6 +133,11 @@ extension Checks {
       throw Failure(description: "추천 상세 일정 누락")
     }
     try check(context.candidates.count == 10 && context.budget == 10000, "비교 후보와 예산")
+    try self.checkRecommendationPage(
+      places: context.candidates,
+      now: now,
+      deadline: input.deadline
+    )
     try check(context.candidates.map { $0.recommendation?.rank } == Array(1...10), "순위 변경")
     try check(context.hoursVerified && schedule.isEstimated, "선택 지역과 영업 확인")
     try check(schedule.origin == self.end && schedule.deadline == input.deadline, "출발지와 마감")
@@ -157,6 +162,134 @@ extension Checks {
     map.restoreAfterDetail()
     map.submitSearch(.nearby(center: self.end))
     try check(map.recommendationContext(for: place) == nil, "주변 검색에 이전 일정 노출")
+  }
+
+  /// 공통 응답의 공개 범위와 숨김 및 마감 경계에서의 순서를 검사한다.
+  ///
+  /// - Parameters:
+  ///   - places: 한 시간 조건을 통과한 공통 예시 열 곳이다.
+  ///   - now: 공통 예시의 검색 시각이다.
+  ///   - deadline: 최초 제출 시 정한 마감 시각이다.
+  /// - Throws: 공개 범위나 비교 후보, 제외 사유가 달라지면 실패한다.
+  private static func checkRecommendationPage(places: [Place], now: Date, deadline: Date) throws {
+    for count in [0, 1, 3, 4, 10] {
+      /// 응답 개수별 더보기 동작을 검증할 추천 목록이다.
+      var page = RecommendationResultsPage(
+        places: Array(places.prefix(count)),
+        deadline: deadline,
+        departureAt: now
+      )
+      try check(page.visiblePlaces == Array(places.prefix(min(count, 3))), "최초 공개 범위")
+      try check(page.canExpand == (count > 3), "더보기 표시 조건")
+      try check(page.remainingCount == max(0, count - 3), "더보기 개수")
+      page.expand()
+      page.expand()
+      try check(page.visiblePlaces == Array(places.prefix(count)), "펼침 후 순서 변경")
+      try check(!page.canExpand && page.remainingCount == 0, "더보기 중복")
+    }
+
+    /// 첫 후보의 종료 시각이 마감과 정확히 일치하는 출발 시각이다.
+    let boundary = deadline.addingTimeInterval(-1500)
+    /// 숨김과 만료를 별도로 전달하는지 확인할 추천 묶음이다.
+    var page = RecommendationResultsPage(places: places, deadline: deadline, departureAt: now)
+    try check(page.eligiblePlaces == places, "펼치기 전 비교 후보 누락")
+    page.recordExposure(alternativeID: places[5].id)
+    try check(page.seenPlaceIDs == Set(page.visiblePlaceIDs + [places[5].id]), "미공개 후보 제외 오류")
+    /// 아직 공개하지 않은 후보까지 포함한 최초 만료 경계다.
+    let limit = page.nextDepartureLimit(deadline: deadline)
+    /// 경계 시각과 직후를 비교하기 위한 별도 묶음이다.
+    var timed = page
+    timed.removeExpiredPlaces(departureAt: limit, deadline: deadline)
+    try check(timed.expiredPlaceIDs.isEmpty, "출발 가능 경계에서 후보 만료")
+    timed.removeExpiredPlaces(departureAt: limit.addingTimeInterval(1), deadline: deadline)
+    try check(!timed.expiredPlaceIDs.isEmpty, "첫 만료 시점 누락")
+    page.hide(placeID: places[1].id)
+    page.recordExposure()
+    /// 이전 요청과 중복되는 ID와 직접 연 대안도 한 번씩만 제외한다.
+    let excluded = page.exclusions(addingTo: ["prior", places[0].id])
+    try check(excluded == (places.prefix(4).map(\.id) + [places[5].id, "prior"]).sorted(), "제외 누락")
+    try checkResultNotices(page: page)
+    try check(page.visiblePlaceIDs == [places[0].id, places[2].id, places[3].id], "숨김 후 순서")
+    try check(page.hiddenPlaceIDs == [places[1].id] && page.remainingCount == 6, "숨김 누락")
+    page.expand()
+    page.removeExpiredPlaces(departureAt: boundary, deadline: deadline)
+    try check(page.visiblePlaces.first == places[0], "마감과 일치하는 후보 제외")
+    page.removeExpiredPlaces(departureAt: boundary.addingTimeInterval(1), deadline: deadline)
+    try check(page.expiredPlaceIDs.contains(places[0].id), "마감 1초 초과 후보 유지")
+    try check(page.expiredPlaceIDs.isDisjoint(with: page.hiddenPlaceIDs), "숨김과 만료 혼동")
+    page.removeExpiredPlaces(departureAt: deadline, deadline: deadline)
+    try check(page.visiblePlaces.isEmpty && !page.canExpand, "전체 만료 후 후보 잔존")
+  }
+
+  /// 유효 후보와 응답 종류별로 후속 동작과 제자리 안내를 확인한다.
+  ///
+  /// - Parameter page: 일부만 공개한 추천 묶음이다.
+  /// - Throws: 마감이나 도보 검증 결과와 맞지 않는 안내가 있으면 실패한다.
+  private static func checkResultNotices(page: RecommendationResultsPage) throws {
+    /// 저장 범위에서 제외 목록을 적용한 요청의 안내를 만든다.
+    ///
+    /// - Parameters:
+    ///   - outcome: 서버의 응답 상태다.
+    ///   - seconds: 마감까지 남은 초다.
+    ///   - results: 표시할 후보 묶음이다.
+    /// - Returns: 결과 시트의 안내와 가능한 동작이다.
+    func notice(
+      _ outcome: RecommendationResultNotice.Outcome,
+      _ seconds: TimeInterval,
+      _ results: RecommendationResultsPage = RecommendationResultsPage()
+    ) -> RecommendationResultNotice {
+      RecommendationResultNotice(
+        outcome: outcome,
+        page: results,
+        remaining: seconds,
+        hasExclusions: true,
+        savedOnly: true
+      )
+    }
+
+    /// 도보 검증을 마친 정상 응답이다.
+    let success = RecommendationResultNotice.Outcome.success(incomplete: false, fallback: false)
+    /// 마감까지 정확히 7분 남은 빈 결과다.
+    let empty = notice(success, 420)
+    try check(empty.canRevisit && empty.canSearchAll, "제외 초기화와 범위 변경")
+    try check(empty.message?.contains("제자리") == true, "7분 안내 누락")
+    try check(notice(success, 419).message?.contains("제자리") == false, "7분 미만 안내")
+    /// 일부 도보 미확인과 대체 추천이 겹친 응답이다.
+    let partial = RecommendationResultNotice.Outcome.success(incomplete: true, fallback: true)
+    /// 검증된 후보가 있으면 두 안내를 함께 보여준다.
+    let combined = notice(partial, 900, page)
+    try check(combined.message?.split(separator: "\n").count == 2, "부분 성공 안내")
+    try check(!combined.canRequestNew && !combined.canRetry, "펼치기 전 요청")
+    /// 마지막 후보를 숨긴 뒤에도 마감 전에는 새 묶음을 요청할 수 있다.
+    var hidden = page
+    hidden.expand()
+    for outcome in [success, partial] {
+      /// 모든 후보를 펼친 목록 맨 아래에 새 추천만 제공한다.
+      let expanded = notice(outcome, 900, hidden)
+      try check(expanded.canRequestNew && !expanded.canRetry, "목록 끝 새 추천")
+    }
+    for id in hidden.visiblePlaceIDs {
+      hidden.hide(placeID: id)
+    }
+    for outcome in [success, partial] {
+      /// 직접 숨긴 경우는 최초 조회 실패와 구분한다.
+      let exhausted = notice(outcome, 900, hidden)
+      try check(exhausted.message == "남은 추천이 없어요.", "전체 숨김 안내")
+      try check(exhausted.canRequestNew && !exhausted.canRetry, "전체 숨김 후 새 추천")
+      try check(!exhausted.canRevisit && !exhausted.canSearchAll, "전체 숨김 후 추가 버튼")
+    }
+    try check(!notice(success, 0, hidden).canRequestNew, "마감 후 새 묶음 요청")
+    for outcome in [partial, .networkFailure, .walkingFailure, .dataFailure] {
+      /// 검증을 마치지 못한 빈 결과다.
+      let failed = notice(outcome, 900)
+      try check(!failed.canRequestNew, "최초 실패 후 새 추천")
+      try check(!notice(outcome, 900, page).canRetry, "기존 후보가 있을 때 재시도")
+      try check(failed.canRetry && failed.message?.contains("제자리") == false, "실패 안내")
+    }
+    try check(!notice(.invalid, 900).canRetry, "잘못된 조건 재시도")
+    /// 마감 후에는 다른 동작보다 시간 재설정을 우선한다.
+    let ended = notice(.networkFailure, 0)
+    try check(ended.requiresNewTime && !ended.canRetry && !ended.canRevisit, "마감 후 요청")
   }
 
   /// 이유가 없는 조건 기준 추천도 마감 경계까지 상세 일정을 제공한다.
