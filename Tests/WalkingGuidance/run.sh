@@ -11,6 +11,7 @@ for name in recommendation-cases.json recommendation-detail-cases.json; do
 done
 
 xcrun swiftc -D DEBUG -default-isolation MainActor -module-cache-path "$build/cache" \
+  Services/Persistence/RecentSearchStore.swift Features/PlaceSearch/PlaceSearchViewModel.swift \
   Shared/Extensions/GeoMath.swift Features/MainMap/Map/MapRoutePath.swift \
   Shared/PlaceSearchModels.swift Shared/Models/PlaceModels.swift \
   Shared/Services/ServiceProtocols.swift Services/URLSessionPlaceSearchService.swift \

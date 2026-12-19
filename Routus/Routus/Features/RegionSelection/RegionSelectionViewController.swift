@@ -73,6 +73,7 @@ final class RegionSelectionViewController: UIViewController {
   /// 시트의 위쪽 모서리와 손잡이를 설정한다.
   private func configureSheet() {
     self.view.accessibilityViewIsModal = true
+    self.sheetHandleButton.accessibilityValue = "중간 높이"
     self.sheetView.layer.cornerRadius = BottomSheetTransition.cornerRadius
     self.sheetView.layer.maskedCorners = [.layerMinXMinYCorner, .layerMaxXMinYCorner]
     self.sheetHandleButton.addGestureRecognizer(
@@ -100,6 +101,7 @@ final class RegionSelectionViewController: UIViewController {
   /// - Parameter expanded: 큰 높이로 펼칠지 여부다.
   private func setSheetExpanded(_ expanded: Bool) {
     self.isSheetExpanded = expanded
+    self.sheetHandleButton.accessibilityValue = expanded ? "큰 높이" : "중간 높이"
     self.sheetHeightConstraint.constant = self.sheetHeight(expanded: expanded)
     UIView.animate(withDuration: Metric.resizeDuration) {
       self.view.layoutIfNeeded()
@@ -132,7 +134,7 @@ final class RegionSelectionViewController: UIViewController {
       if offset < -Metric.dragThreshold {
         self.setSheetExpanded(true)
       } else if offset > Metric.dragThreshold, !self.isSheetExpanded {
-        self.onClose?()
+        self.finish(with: nil)
       } else {
         self.setSheetExpanded(offset > Metric.dragThreshold ? false : self.isSheetExpanded)
       }
@@ -145,11 +147,30 @@ final class RegionSelectionViewController: UIViewController {
 
   // MARK: Actions
 
+  /// 중복 탭이나 닫기 동작이 겹쳐도 첫 선택 또는 취소만 전달한다.
+  ///
+  /// - Parameter region: 시트가 닫힌 뒤 지도에 적용할 지역이며 취소하면 nil이다.
+  private func finish(with region: SearchRegion?) {
+    guard !self.isBeingPresented, !self.isBeingDismissed else { return }
+    /// 화면 전환을 시작하기 전에 완료 동작을 한 번만 꺼낸다.
+    let select = self.onSelect
+    /// 취소할 때는 기존 탐색 상태를 그대로 유지한다.
+    let close = self.onClose
+    self.onSelect = nil
+    self.onClose = nil
+
+    if let region {
+      select?(region)
+    } else {
+      close?()
+    }
+  }
+
   /// 지역 선택 시트를 닫는다.
   ///
   /// - Parameter sender: 동작을 일으킨 버튼.
   @IBAction private func closeButtonDidTap(_ sender: UIButton) {
-    self.onClose?()
+    self.finish(with: nil)
   }
 }
 
@@ -199,6 +220,6 @@ extension RegionSelectionViewController: UITableViewDelegate {
   ///   - indexPath: 대상 행의 위치.
   func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
     tableView.deselectRow(at: indexPath, animated: true)
-    self.onSelect?(self.regions[indexPath.row])
+    self.finish(with: self.regions[indexPath.row])
   }
 }
